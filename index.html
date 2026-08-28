@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบทดสอบความรู้ ชั้น ม.3 หน่วยการเรียนรู้ที่ 3 วัสดุในชีวิตประจำวัน ชุด E</title>
+<style>
+  :root{
+    --jewel:#007a6c;
+    --jewel-dark:#00554c;
+    --jewel-deep:#003f38;
+    --mint:#eaf8f4;
+    --paper:#fffef8;
+    --ink:#132421;
+    --red:#c8202f;
+    --gold:#f2c94c;
+    --line:#b8ddd6;
+    --blue:#356fa7;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:"Noto Sans Thai","Tahoma","Arial",sans-serif;
+    background:linear-gradient(140deg,#dff3ee 0%,#f8fff9 56%,#d8ece7 100%);
+    color:var(--ink);
+    line-height:1.62;
+  }
+  .shell{max-width:1120px;margin:0 auto;padding:22px 14px 50px}
+  .sheet{
+    position:relative;
+    background:var(--paper);
+    border:4px solid var(--jewel);
+    border-radius:20px;
+    box-shadow:0 12px 28px rgba(0,70,60,.12);
+    margin:18px auto;
+    padding:31px 34px 34px;
+  }
+  .logo{
+    position:absolute;
+    top:13px; right:18px;
+    color:var(--red);
+    font-size:14px;
+    font-weight:900;
+  }
+  .hero{
+    background:linear-gradient(135deg,var(--jewel-deep),var(--jewel));
+    color:white;text-align:center;padding-top:50px;
+  }
+  .hero h1{
+    margin:0 auto 10px;max-width:930px;
+    font-size:clamp(27px,4vw,46px);line-height:1.3;
+    text-shadow:0 2px 0 rgba(0,0,0,.17);
+  }
+  .hero .subtitle{
+    font-size:clamp(18px,2.5vw,28px);
+    font-weight:900;color:#fff3ad;margin:10px 0 22px;
+  }
+  .namebox{
+    max-width:760px;margin:0 auto;
+    background:rgba(255,255,255,.13);
+    border:1px solid rgba(255,255,255,.3);
+    padding:19px;border-radius:14px;
+  }
+  label{font-weight:800;font-size:20px}
+  input[type=text]{
+    width:100%;margin-top:9px;padding:12px 14px;
+    border-radius:10px;border:2px solid #a7d9cf;
+    font-size:20px;outline:none;
+  }
+  .info{
+    margin:18px auto 0;max-width:920px;
+    background:#fff;color:var(--jewel-deep);
+    border-left:7px solid var(--gold);
+    padding:14px 18px;border-radius:10px;
+    text-align:left;font-size:17px;
+  }
+  .page-title{
+    margin:12px 0 18px;color:var(--jewel-deep);
+    font-size:28px;border-bottom:3px solid var(--line);
+    padding-bottom:8px;
+  }
+  .q{
+    border:2px solid var(--line);
+    border-radius:14px;padding:18px 18px 13px;
+    margin:15px 0;background:#fff;
+  }
+  .q.correct{border-color:#74b98a;background:#f3fff6}
+  .q.wrong{border-color:#e59b95;background:#fff7f6}
+  .qtext{font-size:20px;font-weight:900;margin-bottom:12px}
+  .tag{
+    display:inline-block;font-size:13px;font-weight:900;
+    color:white;background:var(--jewel);
+    border-radius:999px;padding:2px 8px;margin-right:7px;vertical-align:2px;
+  }
+  .choice{
+    display:block;padding:10px 12px;margin:7px 0;
+    border-radius:10px;cursor:pointer;font-size:18px;
+    border:1px solid #d6e8e3;background:#fbfffd;
+  }
+  .choice:hover{background:var(--mint)}
+  .choice input{transform:scale(1.18);margin-right:9px}
+  .explain{
+    display:none;margin-top:12px;padding:12px 14px;
+    border-radius:10px;background:#f1f7ff;
+    border-left:5px solid var(--blue);font-size:17px;
+  }
+  .answerline{font-weight:900;color:var(--jewel-deep)}
+  .controls{
+    display:flex;gap:10px;flex-wrap:wrap;
+    justify-content:center;margin:22px 0 0;
+  }
+  button{
+    border:0;border-radius:11px;padding:12px 20px;
+    font-size:18px;font-weight:900;cursor:pointer;
+  }
+  .primary{background:var(--jewel);color:white}
+  .secondary{background:#e7f3f0;color:var(--jewel-deep);border:2px solid var(--jewel)}
+  .submit{background:#7b4b00;color:white}
+  .danger{background:#7a1d1d;color:white}
+  .hidden{display:none}
+  .progress-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(248,255,249,.94);
+    backdrop-filter:blur(6px);padding:9px 0 11px;
+  }
+  .progress{
+    height:12px;border-radius:99px;background:#dcebe7;
+    overflow:hidden;border:1px solid #bad6d0;
+  }
+  .bar{height:100%;width:0;background:linear-gradient(90deg,var(--jewel-dark),var(--jewel))}
+  .progress-text{text-align:center;font-weight:800;color:var(--jewel-deep);margin-top:3px}
+  .scorebox{
+    text-align:center;padding:28px;border-radius:16px;
+    background:linear-gradient(135deg,#f7fffb,#e4f4ef);
+    border:3px solid var(--jewel);
+  }
+  .scorebig{font-size:52px;font-weight:900;color:var(--jewel-deep);line-height:1.1}
+  .grade{font-size:23px;font-weight:900;margin-top:10px}
+  .summary-note{font-size:17px;margin-top:10px}
+  .breakdown{
+    margin:20px auto 0;max-width:820px;border-collapse:collapse;width:100%;background:white;
+  }
+  .breakdown th,.breakdown td{border:1px solid #cde4df;padding:9px 12px;text-align:center}
+  .breakdown th{background:var(--jewel);color:white}
+  .footer-note{margin-top:20px;font-size:14px;color:#4b625e;text-align:center}
+  @media print{
+    body{background:white}
+    .shell{max-width:none;padding:0}
+    .sheet{box-shadow:none;break-after:page;border-radius:0;margin:0;min-height:96vh}
+    .controls,.progress-wrap{display:none!important}
+  }
+  @media(max-width:640px){
+    .sheet{padding:27px 16px 24px;border-width:3px}
+    .logo{font-size:12px}.qtext{font-size:18px}.choice{font-size:17px}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="progress-wrap hidden" id="progressWrap">
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="progress-text" id="progressText"></div>
+  </div>
+
+  <section class="sheet hero" id="intro">
+    <div class="logo">Kru Nui Sasipandh</div>
+    <h1>แบบทดสอบความรู้ ชั้น ม.3<br>หน่วยการเรียนรู้ที่ 3 วัสดุในชีวิตประจำวัน ชุด E</h1>
+    <div class="subtitle">โดย ครูหนุ่ย ศศิพันธุ์</div>
+    <div class="namebox">
+      <label for="studentName">ชื่อผู้ทำแบบทดสอบ (ใช้ชื่อจริงหรือชื่อสมมุติก็ได้)</label>
+      <input id="studentName" type="text" placeholder="พิมพ์ชื่อที่นี่">
+    </div>
+    <div class="info">
+      <b>คำชี้แจง:</b> แบบทดสอบมี 40 ข้อ แบบปรนัย 4 ตัวเลือก ก ข ค ง เลือกคำตอบที่ถูกที่สุดเพียงข้อเดียว
+      ครอบคลุมพอลิเมอร์ เซรามิก วัสดุผสม โลหะและโลหะผสม วัสดุในเครื่องมือและอุปกรณ์ รวมถึงความรู้เบื้องต้นเรื่องธาตุหายาก (Rare Earth)
+      และการประยุกต์ในโทรศัพท์มือถือ มอเตอร์ แม่เหล็ก อุปกรณ์ไฮเทค และพลังงานสะอาด
+      <br><br><b>หมายเหตุ:</b> คำถามเกี่ยวกับวัสดุที่ใช้ในอาวุธมุ่งเน้นเฉพาะสมบัติของวัสดุและความปลอดภัยทางวิทยาศาสตร์ ไม่เกี่ยวกับการผลิตหรือการใช้งานอาวุธ
+      <br><br>เมื่อทำเสร็จ กด <b>“ส่งคำตอบและดูคะแนน”</b> แล้วสามารถเปิดดูเฉลยพร้อมคำอธิบายสั้น ๆ ได้
+    </div>
+    <div class="controls">
+      <button class="primary" onclick="startQuiz()">เริ่มทำแบบทดสอบ</button>
+    </div>
+  </section>
+
+  <div id="quizPages"></div>
+
+  <section class="sheet hidden" id="resultPage">
+    <div class="logo">Kru Nui Sasipandh</div>
+    <h2 class="page-title">ผลการทำแบบทดสอบ</h2>
+    <div class="scorebox">
+      <div id="nameResult" style="font-size:22px;font-weight:900"></div>
+      <div class="scorebig" id="scoreBig">0 / 40</div>
+      <div class="grade" id="gradeText"></div>
+      <div class="summary-note" id="summaryText"></div>
+    </div>
+    <div id="breakdownWrap"></div>
+    <div class="controls">
+      <button class="primary" onclick="showAnswers()">ดูเฉลยพร้อมคำอธิบาย</button>
+      <button class="secondary" onclick="window.print()">พิมพ์ / บันทึกเป็น PDF</button>
+      <button class="danger" onclick="restartQuiz()">ทำใหม่อีกครั้ง</button>
+    </div>
+    <div class="footer-note">แบบทดสอบเพื่อการเรียนรู้วิทยาศาสตร์ ชั้น ม.3 เรื่องวัสดุในชีวิตประจำวัน</div>
+  </section>
+</div>
+
+<script>
+const questions = [
+{t:"สมบัติวัสดุ",q:"1. เหตุใดเราจึงต้องเลือกวัสดุให้เหมาะกับงาน",c:["เพราะวัสดุแต่ละชนิดมีสมบัติแตกต่างกัน","เพราะวัสดุทุกชนิดมีสมบัติเหมือนกัน","เพราะสีของวัสดุเป็นสิ่งเดียวที่สำคัญ","เพราะวัสดุทุกชนิดมีราคาเท่ากัน"],a:0,e:"วัสดุแต่ละชนิดมีความแข็งแรง ความยืดหยุ่น การนำไฟฟ้า การทนความร้อน และสมบัติอื่นแตกต่างกัน จึงต้องเลือกให้เหมาะกับงาน"},
+{t:"สมบัติวัสดุ",q:"2. สมบัติใดสำคัญมากสำหรับวัสดุที่ใช้หุ้มสายไฟฟ้า",c:["นำไฟฟ้าได้ดี","เป็นฉนวนไฟฟ้า","ละลายน้ำง่าย","เปราะมาก"],a:1,e:"วัสดุหุ้มสายไฟควรเป็นฉนวน เพื่อป้องกันกระแสไฟฟ้ารั่วและลดอันตรายจากไฟฟ้าช็อต"},
+{t:"สมบัติวัสดุ",q:"3. วัสดุที่มีความเหนียวสูงมักมีลักษณะใด",c:["แตกหักง่ายมาก","รับแรงและเสียรูปได้ก่อนขาด","ละลายน้ำทันที","นำไฟฟ้าไม่ได้เสมอ"],a:1,e:"ความเหนียวหมายถึงความสามารถในการรับพลังงานและเสียรูปก่อนแตกหัก"},
+
+{t:"พอลิเมอร์",q:"4. พอลิเมอร์คืออะไร",c:["สารที่ประกอบด้วยหน่วยย่อยจำนวนมากเชื่อมต่อกันเป็นสายยาว","โลหะบริสุทธิ์ทุกชนิด","แร่เซรามิกทุกชนิด","ธาตุหายากเท่านั้น"],a:0,e:"พอลิเมอร์เกิดจากหน่วยย่อยที่เรียกว่าโมโนเมอร์เชื่อมต่อกันเป็นโมเลกุลขนาดใหญ่"},
+{t:"พอลิเมอร์",q:"5. ข้อใดเป็นตัวอย่างของพอลิเมอร์ธรรมชาติ",c:["เซลลูโลส","อะลูมิเนียม","แก้ว","ทองแดง"],a:0,e:"เซลลูโลสเป็นพอลิเมอร์ธรรมชาติที่พบมากในผนังเซลล์พืช"},
+{t:"พอลิเมอร์",q:"6. พลาสติกส่วนใหญ่จัดอยู่ในวัสดุกลุ่มใด",c:["พอลิเมอร์","โลหะ","เซรามิก","ธาตุหายาก"],a:0,e:"พลาสติกเป็นวัสดุพอลิเมอร์สังเคราะห์ที่มีชนิดและสมบัติหลากหลาย"},
+{t:"พอลิเมอร์",q:"7. ข้อใดเป็นข้อดีเด่นของพลาสติกหลายชนิด",c:["น้ำหนักเบาและขึ้นรูปง่าย","ทนความร้อนสูงมากทุกชนิด","นำไฟฟ้าได้ดีทุกชนิด","ย่อยสลายเร็วเสมอ"],a:0,e:"พลาสติกจำนวนมากมีน้ำหนักเบา ขึ้นรูปง่าย และทนการกัดกร่อน แต่มีข้อจำกัดเรื่องความร้อนและขยะ"},
+{t:"พอลิเมอร์",q:"8. เทอร์โมพลาสติกมีลักษณะสำคัญอย่างไร",c:["เมื่อให้ความร้อนสามารถอ่อนตัวและขึ้นรูปใหม่ได้","ให้ความร้อนแล้วแข็งถาวรเสมอ","เป็นโลหะชนิดหนึ่ง","แตกเป็นผงทันทีเมื่อร้อน"],a:0,e:"เทอร์โมพลาสติกอ่อนตัวเมื่อร้อนและสามารถขึ้นรูปใหม่ได้หลายครั้งในช่วงอุณหภูมิที่เหมาะสม"},
+{t:"พอลิเมอร์",q:"9. ยางธรรมชาติมีวัตถุดิบสำคัญจากสิ่งใด",c:["น้ำยางจากต้นยางพารา","แร่เหล็ก","ทรายซิลิกา","ดินขาว"],a:0,e:"ยางธรรมชาติได้จากน้ำยางของต้นยางพาราและมีพอลิไอโซพรีนเป็นองค์ประกอบสำคัญ"},
+{t:"พอลิเมอร์",q:"10. ปัญหาสำคัญของพลาสติกใช้ครั้งเดียวจำนวนมากคืออะไร",c:["เกิดขยะสะสมและย่อยสลายช้า","ทำให้โลหะทุกชนิดเป็นสนิม","ทำให้น้ำแข็งละลายทันที","ไม่มีผลต่อสิ่งแวดล้อม"],a:0,e:"พลาสติกหลายชนิดย่อยสลายตามธรรมชาติได้ช้ามาก จึงเกิดการสะสมในสิ่งแวดล้อม"},
+{t:"พอลิเมอร์",q:"11. ข้อใดเป็นแนวทางลดผลกระทบจากขยะพอลิเมอร์",c:["ลดใช้ ใช้ซ้ำ และคัดแยกเพื่อรีไซเคิล","เผาพลาสติกทุกชนิดกลางแจ้ง","ทิ้งลงแม่น้ำ","ฝังกลบทุกอย่างโดยไม่แยก"],a:0,e:"หลัก Reduce-Reuse-Recycle ช่วยลดปริมาณขยะและการใช้ทรัพยากรใหม่"},
+
+{t:"เซรามิก",q:"12. เซรามิกโดยทั่วไปมีสมบัติเด่นข้อใด",c:["แข็ง ทนความร้อน แต่ค่อนข้างเปราะ","ยืดหยุ่นสูงมากเสมอ","นำไฟฟ้าได้ดีทุกชนิด","ละลายน้ำง่าย"],a:0,e:"เซรามิกจำนวนมากมีความแข็งและทนความร้อนสูง แต่แตกเปราะได้เมื่อรับแรงกระแทก"},
+{t:"เซรามิก",q:"13. วัตถุดิบที่ใช้ทำเซรามิกแบบดั้งเดิมได้แก่ข้อใด",c:["ดินและแร่ซิลิเกต","น้ำมันดิบเพียงอย่างเดียว","ทองคำ","ยางพารา"],a:0,e:"เซรามิกแบบดั้งเดิมมักผลิตจากดิน ซิลิกา เฟลด์สปาร์ และแร่ที่เกี่ยวข้อง"},
+{t:"เซรามิก",q:"14. เหตุใดเซรามิกจึงนิยมใช้เป็นฉนวนไฟฟ้า",c:["เพราะหลายชนิดนำไฟฟ้าได้ต่ำ","เพราะมีแม่เหล็กแรงมากเสมอ","เพราะละลายในน้ำได้ดี","เพราะอ่อนตัวง่ายที่อุณหภูมิห้อง"],a:0,e:"เซรามิกหลายชนิดมีความต้านทานไฟฟ้าสูง จึงเหมาะเป็นฉนวน"},
+{t:"เซรามิก",q:"15. กระจกจัดอยู่ใกล้เคียงกับวัสดุกลุ่มใดมากที่สุด",c:["วัสดุอนินทรีย์ประเภทเซรามิก","โลหะผสม","พอลิเมอร์ธรรมชาติ","ธาตุหายาก"],a:0,e:"กระจกเป็นวัสดุอนินทรีย์ที่มีองค์ประกอบหลักเป็นซิลิกา และมักจัดอยู่ในกลุ่มเซรามิก/แก้ว"},
+{t:"เซรามิก",q:"16. เซรามิกขั้นสูงสามารถใช้ในงานใด",c:["ชิ้นส่วนทนความร้อนและอุปกรณ์อิเล็กทรอนิกส์","ใช้แทนอาหาร","ใช้เป็นเชื้อเพลิงทุกชนิด","ใช้เป็นน้ำมันหล่อลื่น"],a:0,e:"เซรามิกขั้นสูงถูกใช้ในงานที่ต้องการความแข็ง ทนความร้อน ทนสึก หรือสมบัติทางไฟฟ้าเฉพาะ"},
+
+{t:"วัสดุผสม",q:"17. วัสดุผสม (composite) คืออะไร",c:["วัสดุที่รวมวัสดุต่างชนิดตั้งแต่สองชนิดขึ้นไปเพื่อให้ได้สมบัติที่ดีขึ้น","โลหะบริสุทธิ์ชนิดเดียว","พลาสติกชนิดเดียวเสมอ","ธาตุเดี่ยวเพียงชนิดเดียว"],a:0,e:"วัสดุผสมรวมองค์ประกอบตั้งแต่สองชนิดขึ้นไป เช่น เส้นใยกับเมทริกซ์ เพื่อให้ได้สมบัติร่วมที่เหมาะกับงาน"},
+{t:"วัสดุผสม",q:"18. ไฟเบอร์กลาสประกอบด้วยอะไรเป็นสำคัญ",c:["เส้นใยแก้วเสริมในพอลิเมอร์","เส้นใยทองคำในดิน","เหล็กหล่อในยาง","ไม้กับน้ำเพียงอย่างเดียว"],a:0,e:"ไฟเบอร์กลาสเป็นวัสดุผสมที่ใช้เส้นใยแก้วช่วยเพิ่มความแข็งแรงให้กับเรซินหรือพอลิเมอร์"},
+{t:"วัสดุผสม",q:"19. คาร์บอนไฟเบอร์คอมโพสิตนิยมใช้ในงานที่ต้องการอะไร",c:["น้ำหนักเบาแต่แข็งแรงสูง","เปราะง่ายและหนักมาก","ละลายน้ำง่าย","นำความร้อนไม่ได้เลยทุกชนิด"],a:0,e:"คอมโพสิตคาร์บอนไฟเบอร์มีอัตราส่วนความแข็งแรงต่อน้ำหนักสูง จึงใช้ในยานยนต์ กีฬา และอากาศยาน"},
+{t:"วัสดุผสม",q:"20. คอนกรีตเสริมเหล็กถือเป็นวัสดุผสมเพราะเหตุใด",c:["รวมคอนกรีตที่รับแรงอัดดีกับเหล็กที่รับแรงดึงดี","ทำจากเหล็กอย่างเดียว","ทำจากซีเมนต์อย่างเดียว","ไม่มีวัสดุมากกว่าหนึ่งชนิด"],a:0,e:"การรวมคอนกรีตและเหล็กทำให้โครงสร้างรับแรงได้ดีทั้งแรงอัดและแรงดึง"},
+
+{t:"โลหะ",q:"21. สมบัติเด่นของโลหะส่วนใหญ่คือข้อใด",c:["นำไฟฟ้าและนำความร้อนได้ดี","เปราะทุกชนิด","เป็นฉนวนไฟฟ้าทุกชนิด","ละลายน้ำง่าย"],a:0,e:"โลหะส่วนใหญ่มีอิเล็กตรอนที่เคลื่อนที่ได้สะดวก จึงนำไฟฟ้าและความร้อนได้ดี"},
+{t:"โลหะ",q:"22. เหล็กกล้าคืออะไร",c:["โลหะผสมที่มีเหล็กเป็นองค์ประกอบหลักและมีคาร์บอนในปริมาณหนึ่ง","ทองแดงบริสุทธิ์","อะลูมิเนียมบริสุทธิ์","เซรามิกชนิดหนึ่ง"],a:0,e:"เหล็กกล้าเป็นโลหะผสมของเหล็กกับคาร์บอนและอาจมีธาตุอื่นเพื่อปรับสมบัติ"},
+{t:"โลหะ",q:"23. เหตุใดอะลูมิเนียมจึงนิยมใช้ทำชิ้นส่วนยานพาหนะบางชนิด",c:["น้ำหนักเบาและทนการกัดกร่อนได้ค่อนข้างดี","หนักกว่าเหล็กมาก","เป็นฉนวนความร้อนสมบูรณ์","เปราะเสมอ"],a:0,e:"อะลูมิเนียมมีความหนาแน่นต่ำและเกิดชั้นออกไซด์ช่วยป้องกันการกัดกร่อน"},
+{t:"โลหะ",q:"24. สเตนเลสมีข้อดีสำคัญอย่างไร",c:["ทนการกัดกร่อนได้ดีกว่าเหล็กกล้าคาร์บอนทั่วไป","เป็นสนิมง่ายกว่าเหล็กทุกชนิด","อ่อนมากจนใช้ทำเครื่องมือไม่ได้","ไม่ใช่โลหะผสม"],a:0,e:"สเตนเลสมีโครเมียมเป็นองค์ประกอบสำคัญ ช่วยสร้างชั้นป้องกันการกัดกร่อน"},
+{t:"โลหะ",q:"25. เหตุผลสำคัญที่เครื่องมือตัดหรือชิ้นส่วนรับแรงต้องเลือกโลหะให้เหมาะสมคืออะไร",c:["ต้องสมดุลความแข็ง ความเหนียว ความทนสึก และความปลอดภัย","เลือกจากสีเพียงอย่างเดียว","วัสดุทุกชนิดรับแรงได้เท่ากัน","ราคาเป็นสมบัติทางวิทยาศาสตร์เพียงอย่างเดียว"],a:0,e:"ชิ้นส่วนที่รับแรงต้องคำนึงถึงหลายสมบัติร่วมกัน เช่น ความแข็ง ความเหนียว ความล้า และการกัดกร่อน"},
+{t:"โลหะและอุปกรณ์",q:"26. ในเครื่องมือหรืออุปกรณ์ที่ต้องรับแรงสูง เหตุใดจึงมักใช้โลหะผสมแทนโลหะบริสุทธิ์",c:["เพื่อปรับสมบัติให้แข็งแรง ทนสึก หรือทนความร้อนขึ้น","เพราะโลหะผสมไม่มีอะตอม","เพราะโลหะผสมไม่เกิดการเสียรูปเลย","เพราะโลหะบริสุทธิ์ใช้ไม่ได้ทุกกรณี"],a:0,e:"การผสมธาตุต่าง ๆ ช่วยปรับโครงสร้างและสมบัติของโลหะให้เหมาะกับการใช้งานเฉพาะ"},
+{t:"โลหะและอุปกรณ์",q:"27. วัสดุโลหะที่ใช้ในชิ้นส่วนของเครื่องมือหรืออาวุธเชิงกลบางชนิดควรมีสมบัติใดเด่น",c:["แข็งแรง เหนียว และทนการล้า","เปราะแตกง่าย","ละลายน้ำได้ดี","เป็นฉนวนไฟฟ้าเสมอ"],a:0,e:"ชิ้นส่วนที่รับแรงซ้ำหรือแรงกระแทกต้องมีทั้งความแข็งแรงและความเหนียวเพื่อความปลอดภัยในการใช้งาน"},
+{t:"โลหะและอุปกรณ์",q:"28. การอบชุบความร้อนโลหะมีจุดประสงค์หลักอะไร",c:["ปรับโครงสร้างจุลภาคและสมบัติทางกล","เปลี่ยนโลหะเป็นพลาสติก","ทำให้มวลอะตอมเปลี่ยน","ทำให้โลหะไม่มีผลึก"],a:0,e:"การอบชุบความร้อนช่วยปรับความแข็ง ความเหนียว และความทนสึกของโลหะโดยควบคุมโครงสร้างภายใน"},
+
+{t:"Rare Earth",q:"29. คำว่า Rare Earth Elements โดยทั่วไปหมายถึงธาตุกลุ่มใด",c:["แลนทาไนด์เป็นหลัก รวมกับสแกนเดียมและอิตเทรียมในหลายบริบท","ก๊าซมีตระกูลทั้งหมด","โลหะอัลคาไลทั้งหมด","ธาตุกัมมันตรังสีทั้งหมด"],a:0,e:"Rare earth elements โดยทั่วไปหมายถึง 17 ธาตุ ได้แก่แลนทาไนด์ 15 ธาตุ รวมสแกนเดียมและอิตเทรียม"},
+{t:"Rare Earth",q:"30. เหตุใดชื่อ “ธาตุหายาก” จึงอาจทำให้เข้าใจผิด",c:["หลายธาตุไม่ได้หายากมากในเปลือกโลก แต่พบกระจายและแยกยาก","ทุกธาตุมีอยู่เฉพาะบนดวงจันทร์","ธาตุเหล่านี้ไม่มีในธรรมชาติ","ธาตุเหล่านี้ห้ามใช้ทางอุตสาหกรรม"],a:0,e:"หลายธาตุมีปริมาณไม่น้อยมาก แต่แร่ที่มีความเข้มข้นสูงและแยกได้ง่ายพบไม่มาก จึงเรียกว่า rare earth"},
+{t:"Rare Earth",q:"31. นีโอดิเมียม (Nd) นิยมใช้ในอุปกรณ์ใด",c:["แม่เหล็กถาวรกำลังสูง","ขวดแก้วธรรมดาเท่านั้น","กระดาษ","ไม้"],a:0,e:"นีโอดิเมียมเป็นส่วนสำคัญของแม่เหล็ก Nd-Fe-B ที่มีความแรงสูง"},
+{t:"Rare Earth",q:"32. แม่เหล็กนีโอดิเมียมพบได้ในอุปกรณ์ใดบ้าง",c:["ลำโพง มอเตอร์ และฮาร์ดดิสก์บางชนิด","ช้อนพลาสติกเท่านั้น","กระดาษหนังสือ","เส้นใยฝ้าย"],a:0,e:"แม่เหล็กกำลังสูงถูกใช้ในมอเตอร์ ลำโพง หูฟัง และอุปกรณ์อิเล็กทรอนิกส์หลายชนิด"},
+{t:"Rare Earth",q:"33. Rare earth มีบทบาทในโทรศัพท์มือถืออย่างไร",c:["ใช้ในแม่เหล็ก ลำโพง มอเตอร์สั่น และวัสดุแสดงผลบางชนิด","ใช้เป็นอาหารของแบตเตอรี่โดยตรงเท่านั้น","ใช้ทำกระจกหน้าจอทั้งหมดเพียงอย่างเดียว","ไม่มีใช้เลย"],a:0,e:"โทรศัพท์มือถือประกอบด้วยวัสดุหลายชนิด และ rare earth บางธาตุใช้ในแม่เหล็ก ระบบเสียง การสั่น และสารเรืองแสง"},
+{t:"Rare Earth",q:"34. ธาตุยูโรเพียม (Eu) และเทอร์เบียม (Tb) มีการใช้งานเด่นด้านใด",c:["สารเรืองแสงและการแสดงผลสี","ทำโครงสร้างสะพาน","ทำยางรถยนต์","ทำกระดาษ"],a:0,e:"ยูโรเพียมและเทอร์เบียมใช้ในฟอสเฟอร์และวัสดุเรืองแสงสำหรับสีบางช่วงในจอและหลอดไฟ"},
+{t:"Rare Earth",q:"35. Rare earth มีความสำคัญต่อเทคโนโลยีพลังงานสะอาดเพราะอะไร",c:["ใช้ในแม่เหล็กของกังหันลมและมอเตอร์รถไฟฟ้าบางแบบ","ทำให้เชื้อเพลิงฟอสซิลไม่มีคาร์บอน","ใช้แทนน้ำในแบตเตอรี่ทุกชนิด","ทำให้แสงอาทิตย์แรงขึ้น"],a:0,e:"แม่เหล็กถาวรกำลังสูงที่มี rare earth มีบทบาทในมอเตอร์ประสิทธิภาพสูงและกังหันลมบางประเภท"},
+{t:"Rare Earth",q:"36. ปัญหาสิ่งแวดล้อมจากการทำเหมืองและแยก rare earth คือข้อใด",c:["อาจเกิดของเสีย สารเคมีปนเปื้อน และผลกระทบต่อดินน้ำ","ไม่มีผลกระทบใด ๆ","ทำให้เกิดออกซิเจนเพิ่มเสมอ","ทำให้แร่ทุกชนิดหมุนเวียนเอง"],a:0,e:"การสกัดและแยก rare earth ต้องใช้กระบวนการทางเคมี จึงต้องควบคุมของเสียและผลกระทบต่อสิ่งแวดล้อมอย่างเข้มงวด"},
+{t:"Rare Earth",q:"37. การรีไซเคิลอุปกรณ์อิเล็กทรอนิกส์ช่วยเรื่อง rare earth อย่างไร",c:["ช่วยนำทรัพยากรบางส่วนกลับมาใช้และลดการทำเหมืองใหม่","ทำให้ rare earth เพิ่มจำนวนอะตอมเอง","ทำให้อุปกรณ์ใหม่ไม่ต้องใช้พลังงาน","ไม่มีประโยชน์ใด ๆ"],a:0,e:"การรีไซเคิลช่วยกู้คืนโลหะและวัสดุมีค่าบางส่วน ลดการใช้ทรัพยากรใหม่และลดขยะอิเล็กทรอนิกส์"},
+
+{t:"การเลือกวัสดุ",q:"38. หากต้องเลือกวัสดุทำหมวกนิรภัย สิ่งใดควรพิจารณามากที่สุด",c:["ความสามารถรับแรงกระแทก น้ำหนัก และความปลอดภัย","สีสวยเพียงอย่างเดียว","ความเงาเพียงอย่างเดียว","ราคาถูกที่สุดเสมอ"],a:0,e:"วัสดุเพื่อความปลอดภัยต้องรับแรงกระแทก กระจายพลังงาน และมีน้ำหนักเหมาะสม"},
+{t:"การเลือกวัสดุ",q:"39. การออกแบบวัสดุสมัยใหม่มักใช้แนวคิดใด",c:["เลือกหรือผสมวัสดุเพื่อให้ได้สมบัติที่ตรงกับงาน","ใช้วัสดุชนิดเดียวกับทุกงาน","เลือกวัสดุตามสีเท่านั้น","หลีกเลี่ยงการทดสอบสมบัติ"],a:0,e:"วิศวกรรมวัสดุเน้นความสัมพันธ์ระหว่างโครงสร้าง สมบัติ กระบวนการผลิต และการใช้งาน"},
+{t:"ภาพรวม",q:"40. ข้อใดสรุปบทเรียนเรื่องวัสดุในชีวิตประจำวันได้ดีที่สุด",c:["ไม่มีวัสดุชนิดใดดีที่สุดสำหรับทุกงาน ต้องเลือกตามสมบัติ การใช้งาน ความปลอดภัย ราคา และสิ่งแวดล้อม","โลหะดีที่สุดสำหรับทุกงาน","พลาสติกดีที่สุดสำหรับทุกงาน","เซรามิกดีที่สุดสำหรับทุกงาน"],a:0,e:"การเลือกวัสดุต้องพิจารณาหลายปัจจัยร่วมกัน ไม่มีวัสดุชนิดเดียวที่เหมาะกับทุกสถานการณ์"}
+];
+
+const thai=["ก","ข","ค","ง"];
+let currentPage=0;
+
+function buildQuiz(){
+ const host=document.getElementById("quizPages");
+ host.innerHTML="";
+ for(let p=0;p<4;p++){
+   const sec=document.createElement("section");
+   sec.className="sheet hidden quiz-page";
+   sec.id="page"+p;
+   sec.innerHTML=`<div class="logo">Kru Nui Sasipandh</div>
+   <h2 class="page-title">ข้อ ${p*10+1}–${p*10+10} จาก 40 ข้อ</h2>`;
+   for(let i=p*10;i<p*10+10;i++){
+     const item=questions[i];
+     const q=document.createElement("div");
+     q.className="q"; q.id="q"+i;
+     q.innerHTML=`<div class="qtext"><span class="tag">${item.t}</span>${item.q}</div>`+
+       item.c.map((x,j)=>`<label class="choice"><input type="radio" name="q${i}" value="${j}"> <b>${thai[j]}.</b> ${x}</label>`).join("")+
+       `<div class="explain" id="e${i}"><div class="answerline">เฉลย: ${thai[item.a]}. ${item.c[item.a]}</div><div>${item.e}</div></div>`;
+     sec.appendChild(q);
+   }
+   const ctr=document.createElement("div"); ctr.className="controls";
+   let buttons="";
+   if(p>0) buttons+=`<button class="secondary" onclick="goPage(${p-1})">← ย้อนกลับ</button>`;
+   if(p<3) buttons+=`<button class="primary" onclick="goPage(${p+1})">หน้าถัดไป →</button>`;
+   if(p===3) buttons+=`<button class="submit" onclick="submitQuiz()">ส่งคำตอบและดูคะแนน</button>`;
+   ctr.innerHTML=buttons; sec.appendChild(ctr); host.appendChild(sec);
+ }
+}
+
+function startQuiz(){
+ const name=document.getElementById("studentName").value.trim();
+ if(!name){alert("กรุณาใส่ชื่อผู้ทำแบบทดสอบก่อนเริ่มครับ");document.getElementById("studentName").focus();return;}
+ document.getElementById("intro").classList.add("hidden");
+ document.getElementById("progressWrap").classList.remove("hidden");
+ goPage(0);
+}
+function goPage(p){
+ document.querySelectorAll(".quiz-page").forEach(x=>x.classList.add("hidden"));
+ document.getElementById("resultPage").classList.add("hidden");
+ document.getElementById("page"+p).classList.remove("hidden");
+ currentPage=p;
+ document.getElementById("bar").style.width=((p+1)/4*100)+"%";
+ document.getElementById("progressText").textContent=`หน้า ${p+1} จาก 4 • ข้อ ${p*10+1}–${p*10+10}`;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function submitQuiz(){
+ let unanswered=[];
+ for(let i=0;i<40;i++) if(!document.querySelector(`input[name="q${i}"]:checked`)) unanswered.push(i+1);
+ if(unanswered.length){
+   const msg=unanswered.length<=12?unanswered.join(", "):unanswered.slice(0,12).join(", ")+" ...";
+   if(!confirm(`ยังไม่ได้ตอบ ${unanswered.length} ข้อ (เช่น ข้อ ${msg})\nต้องการส่งคำตอบเลยหรือไม่?`)) return;
+ }
+ let score=0; const stats={};
+ questions.forEach((q,i)=>{
+   if(!stats[q.t]) stats[q.t]={right:0,total:0};
+   stats[q.t].total++;
+   const r=document.querySelector(`input[name="q${i}"]:checked`);
+   if(r && Number(r.value)===q.a){score++;stats[q.t].right++;}
+ });
+ document.querySelectorAll(".quiz-page").forEach(x=>x.classList.add("hidden"));
+ document.getElementById("progressWrap").classList.add("hidden");
+ document.getElementById("resultPage").classList.remove("hidden");
+ const name=document.getElementById("studentName").value.trim();
+ document.getElementById("nameResult").textContent=`ผู้ทำแบบทดสอบ: ${name}`;
+ document.getElementById("scoreBig").textContent=`${score} / 40`;
+ const pct=Math.round(score/40*100);
+ const grade=pct>=80?"ยอดเยี่ยมมาก":pct>=70?"ดีมาก":pct>=60?"ดี":pct>=50?"ผ่านเกณฑ์พื้นฐาน":"ควรทบทวนบทเรียนเพิ่มเติม";
+ document.getElementById("gradeText").textContent=`คิดเป็น ${pct}% — ${grade}`;
+ document.getElementById("summaryText").textContent="กด “ดูเฉลยพร้อมคำอธิบาย” เพื่อทบทวนข้อที่ตอบถูกและข้อที่ควรแก้ไข";
+ let rows=Object.entries(stats).map(([k,v])=>`<tr><td>${k}</td><td>${v.right}</td><td>${v.total}</td></tr>`).join("");
+ document.getElementById("breakdownWrap").innerHTML=`<table class="breakdown"><thead><tr><th>หัวข้อ</th><th>ตอบถูก</th><th>จำนวนข้อ</th></tr></thead><tbody>${rows}</tbody></table>`;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function showAnswers(){
+ document.getElementById("resultPage").classList.add("hidden");
+ document.getElementById("progressWrap").classList.remove("hidden");
+ document.querySelectorAll(".quiz-page").forEach(x=>x.classList.remove("hidden"));
+ document.getElementById("bar").style.width="100%";
+ document.getElementById("progressText").textContent="เฉลยครบ 40 ข้อ";
+ for(let i=0;i<40;i++){
+   const q=document.getElementById("q"+i);
+   const r=document.querySelector(`input[name="q${i}"]:checked`);
+   q.classList.remove("correct","wrong");
+   if(r && Number(r.value)===questions[i].a) q.classList.add("correct"); else q.classList.add("wrong");
+   document.getElementById("e"+i).style.display="block";
+   q.querySelectorAll("input").forEach(inp=>inp.disabled=true);
+ }
+ document.querySelectorAll(".quiz-page .controls").forEach(c=>c.style.display="none");
+ if(!document.getElementById("answerBottom")){
+   const bottom=document.createElement("div");
+   bottom.className="controls"; bottom.id="answerBottom";
+   bottom.innerHTML=`<button class="secondary" onclick="backToResult()">← กลับไปหน้าคะแนน</button>
+   <button class="secondary" onclick="window.print()">พิมพ์ / บันทึกเป็น PDF</button>`;
+   document.getElementById("page3").appendChild(bottom);
+ }
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function backToResult(){
+ document.querySelectorAll(".quiz-page").forEach(x=>x.classList.add("hidden"));
+ document.getElementById("progressWrap").classList.add("hidden");
+ document.getElementById("resultPage").classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function restartQuiz(){
+ document.querySelectorAll('input[type="radio"]').forEach(x=>{x.checked=false;x.disabled=false});
+ document.querySelectorAll(".q").forEach(x=>x.classList.remove("correct","wrong"));
+ document.querySelectorAll(".explain").forEach(x=>x.style.display="none");
+ const ab=document.getElementById("answerBottom"); if(ab) ab.remove();
+ document.querySelectorAll(".quiz-page .controls").forEach(c=>c.style.display="flex");
+ document.getElementById("resultPage").classList.add("hidden");
+ document.getElementById("progressWrap").classList.add("hidden");
+ document.getElementById("intro").classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+buildQuiz();
+</script>
+</body>
+</html>
